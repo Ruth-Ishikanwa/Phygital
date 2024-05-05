@@ -9,12 +9,10 @@ public class Location {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
-
+    private String province;
     private String city;
-
-    private int longitude;
-
-    private int latitude;
+    private String street;
+    private int streetNumber;
 
     @OneToOne
     @JoinColumn(name = "installation_id")
@@ -31,15 +29,11 @@ public class Location {
     public Location() {
     }
 
-    public Location(int longitude, int latitude) {
-        this.longitude = longitude;
-        this.latitude = latitude;
-    }
-
-    public Location(String city, int longitude, int latitude) {
+    public Location(String province, String city, String street, int streetNumber) {
+        this.province = province;
         this.city = city;
-        this.longitude = longitude;
-        this.latitude = latitude;
+        this.street = street;
+        this.streetNumber = streetNumber;
     }
 
     public int getId() {
@@ -50,6 +44,14 @@ public class Location {
         this.id = id;
     }
 
+    public String getProvince() {
+        return province;
+    }
+
+    public void setProvince(String province) {
+        this.province = province;
+    }
+
     public String getCity() {
         return city;
     }
@@ -58,19 +60,19 @@ public class Location {
         this.city = city;
     }
 
-    public int getLongitude() {
-        return longitude;
+    public String getStreet() {
+        return street;
     }
 
-    public void setLongitude(int longitude) {
-        this.longitude = longitude;
+    public void setStreet(String street) {
+        this.street = street;
     }
 
-    public int getLatitude() {
-        return latitude;
+    public int getStreetNumber() {
+        return streetNumber;
     }
 
-    public void setLatitude(int latitude) {
-        this.latitude = latitude;
+    public void setStreetNumber(int streetNumber) {
+        this.streetNumber = streetNumber;
     }
 }
