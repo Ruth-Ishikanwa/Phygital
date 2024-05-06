@@ -5,6 +5,32 @@
       xmlns:th="http://www.thymeleaf.org">
 <head>
     <title>Theme Description</title>
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.7;
+            animation: float 20s linear infinite;
+        }
+        @keyframes float {
+            0% {
+                transform: scale(0) translateY(100vh);
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1.2) translateY(-100vh);
+                opacity: 0;
+            }
+        }
+    </style>
     <thymeleaf th:replace="~{fragments/includes :: meta_script_link}"></thymeleaf>
 </head>
 <body>
@@ -21,12 +47,10 @@
         <div class="col-md-6">
             <section class="mt-5 text-center">
                 <h2 class="text-secondary">Theme Information</h2>
-                <!-- Display the single theme -->
                 <div>
                     <h3 th:text="${one_theme.name}"></h3>
                     <p th:text="${one_theme.information}"></p>
                 </div>
-                <!-- Continue Button -->
                 <div class="center-container">
                     <a th:href="@{'/installation/sub-themes?flowId=' + ${flow.id}}" class="btn btn-primary"><i class="fas fa-arrow-right"></i> Continue</a>
                 </div>
@@ -38,7 +62,35 @@
         <a href="javascript:history.back()" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Return</a>
     </div>
 </main>
-
 <footer th:insert="~{fragments/footer::copy}"></footer>
+
+<script>
+    function createBubble() {
+        const bubble = document.createElement("div");
+        bubble.classList.add("bubble");
+        document.body.appendChild(bubble);
+
+        const size = Math.random() * 60 + 10; // Bubble size between 10px and 70px
+        bubble.style.width = `${size}px`;
+        bubble.style.height = `${size}px`;
+
+        const position = Math.random() * 100; // Bubble starting position across the viewport width
+        bubble.style.left = `${position}vw`;
+
+        // Generate random colors for each bubble
+        const r = Math.floor(Math.random() * 256); // Random red
+        const g = Math.floor(Math.random() * 256); // Random green
+        const b = Math.floor(Math.random() * 256); // Random blue
+        bubble.style.backgroundColor = `rgba(${r}, ${g}, ${b}, 0.7)`; // Set random color with transparency
+
+        // Remove bubble after it floats away
+        setTimeout(() => {
+            bubble.remove();
+        }, 20000); // Matches animation duration
+    }
+
+    // Create new bubbles every 800 milliseconds
+    setInterval(createBubble, 800);
+</script>
 </body>
 </html>

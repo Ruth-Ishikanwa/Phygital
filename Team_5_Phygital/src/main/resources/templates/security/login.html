@@ -4,66 +4,116 @@
       xmlns:sec="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
 <head>
     <title>Login Page</title>
-    <thymeleaf th:replace="~{fragments/includes :: meta_script_link}"></thymeleaf>
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            background: linear-gradient(135deg, #b953ec 0%, #dc7fea 100%);
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background-color: #FFC0CB;
+            animation: float 25s linear infinite;
+        }
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0);
+            }
+            100% {
+                transform: translateY(-100vh) translateX(30vw);
+            }
+        }
+        .container {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            z-index: 10;
+        }
+        .form-horizontal {
+            padding: 20px;
+            width: 300px;
+            background: rgba(64, 224, 195, 0.3); /* Adjusted background transparency */
+            backdrop-filter: blur(10px);
+            border-radius: 15px; /* Increased border radius */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        input, button {
+            width: 100%;
+            padding: 12px; /* Adjusted padding for better fit */
+            margin-top: 10px;
+            border: none;
+            border-radius: 8px; /* Smoother corners */
+            box-sizing: border-box; /* Ensures padding doesn't affect width */
+        }
+        button {
+            background-color: #c566f5;
+            color: white;
+            cursor: pointer;
+            margin-top: 20px; /* Added more space above the button */
+        }
+        button:hover {
+            background-color: #c08ce8;
+        }
+        .alert {
+            text-align: center;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            opacity: 0.85;
+            color: white;
+        }
+    </style>
 </head>
-<header th:replace="~{fragments/includes::header}"></header>
 <body>
-<main class="container text-center">
-    <div class="row justify-content-center">
-        <div class="col-md-12">
-            <div class="row mb-3 justify-content-center">
-                <h1 class="page-title text-primary">Log in</h1>
-            </div>
+<div class="container">
+    <form class="form-horizontal" method="POST" th:action="@{/login}" sec:authorize="!isAuthenticated()">
+        <h1>Member Login</h1>
+        <div class="alert alert-danger" th:if="${param.error}">
+            Invalid username and password.
         </div>
-        <!-- Log In Form Section -->
-        <div class="col-md-12" sec:authorize="!isAuthenticated()">
-            <section class="mt-5 text-center">
-                <div class="row mb-3 justify-content-center">
-                    <form class="form-horizontal" method="POST" th:action="@{/login}">
-
-                        <!-- Error messages -->
-                        <div class="row pb-3 justify-content-center">
-                            <div class="col-sm-4 alert alert-danger" th:if="${param.error}">
-                                Invalid username and password.
-                            </div>
-                        </div>
-                        <div class="row pb-3 justify-content-center">
-                            <div class="col-sm-4 alert alert-success" th:if="${param.logout}">
-                                You have been logged out.
-                            </div>
-                        </div>
-
-                        <!-- Email -->
-                        <div class="row pb-3 justify-content-center">
-                            <div class="col-sm-2">
-                                <label class="form-label" for="username">Email</label>
-                                <input class="form-control" value="noah@gmail.com" id="username" name="username" type="text">
-                            </div>
-                        </div>
-
-                        <!-- Password -->
-                        <div class="row pb-3 justify-content-center">
-                            <div class="col-sm-2">
-                                <label class="form-label" for="password">Password</label>
-                                <input class="form-control" id="password" value="noah" name="password" type="password">
-                            </div>
-                        </div>
-
-                        <div th:if="${param.error}">
-                            <p class="failed">Sorry! You entered an invalid email/password.</p>
-                        </div>
-
-                        <!-- Login button -->
-                        <div class="row justify-content-center">
-                            <div class="col-sm-2">
-                                <button class="btn btn-success" type="submit">Login</button>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-            </section>
+        <div class="alert alert-success" th:if="${param.logout}">
+            You have been logged out.
         </div>
-    </div>
-</main>
+        <input type="text" id="username" name="username" placeholder="Email" value="noah@gmail.com">
+        <input type="password" id="password" name="password" placeholder="Password" value="noah">
+        <button type="submit">Login</button>
+    </form>
+</div>
+
+<script>
+    function createBubble() {
+        const bubble = document.createElement("div");
+        bubble.classList.add("bubble");
+        document.body.appendChild(bubble);
+
+        // Random size between 10px and 100px
+        const size = Math.random() * 90 + 10;
+        bubble.style.width = `${size}px`;
+        bubble.style.height = `${size}px`;
+
+        // Random position on the screen
+        const position = Math.random() * 100;
+        bubble.style.left = `${position}vw`;
+
+        // Random animation duration to create variability
+        const duration = Math.random() * 20 + 10;
+        bubble.style.animationDuration = `${duration}s`;
+
+        // Random background color
+        const color = `rgba(${Math.random()*255}, ${Math.random()*255}, ${Math.random()*255}, 0.7)`;
+        bubble.style.backgroundColor = color;
+
+        // Remove bubble after it floats away
+        setTimeout(() => {
+            bubble.remove();
+        }, duration * 1000 + 1000); // Added 5 seconds to ensure it clears the screen
+    }
+
+    setInterval(createBubble, 800);
+</script>
 </body>
 </html>
