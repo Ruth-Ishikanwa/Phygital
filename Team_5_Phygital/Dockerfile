@@ -5,6 +5,7 @@ FROM gradle:jdk17-alpine as builder
 # Set the working directory in the Docker image
 WORKDIR /app
 
+
 # Copy the Gradle executable to the Docker image
 COPY gradlew .
 COPY gradle gradle
@@ -30,7 +31,7 @@ FROM openjdk:17-alpine
 ENV POSTGRES_USER=postgres \
     POSTGRES_PASSWORD=admin \
     POSTGRES_DB=phygital \
-    POSTGRES_HOST=35.195.185.241 \
+    POSTGRES_HOST=35.187.91.110 \
     POSTGRES_PORT=5432
 
 
