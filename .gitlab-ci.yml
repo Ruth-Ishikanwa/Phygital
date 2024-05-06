@@ -106,7 +106,6 @@ unit-test-job:
 #     - cd Team_5_Phygital
 #     - ./gradlew dependencyCheckAnalyze
  
- 
 deploy:
   image: google/cloud-sdk:latest
   stage: deploy
