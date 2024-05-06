@@ -5,6 +5,7 @@ FROM gradle:jdk17-alpine as builder
 # Set the working directory in the Docker image
 WORKDIR /app
 
+
 # Copy the Gradle executable to the Docker image
 COPY gradlew .
 COPY gradle gradle
