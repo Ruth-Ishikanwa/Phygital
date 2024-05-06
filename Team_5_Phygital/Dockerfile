@@ -33,6 +33,8 @@ ENV POSTGRES_USER=postgres \
     POSTGRES_HOST=35.195.185.241 \
     POSTGRES_PORT=5432
 
+
+
 # Copy the JAR file from the 'builder' stage to this new stage
 COPY --from=builder /app/build/libs/*.jar /app/app.jar
 
