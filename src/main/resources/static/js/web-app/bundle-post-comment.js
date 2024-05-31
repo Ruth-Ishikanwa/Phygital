@@ -17,6 +17,43 @@ const header = document.querySelector('meta[name="_csrf_header"]').content;
 const token = document.querySelector('meta[name="_csrf"]').content;
 
 
+/***/ }),
+
+/***/ "./src/main/js/utils.js":
+/*!******************************!*\
+  !*** ./src/main/js/utils.js ***!
+  \******************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   extractIdsFromUrl: () => (/* binding */ extractIdsFromUrl)
+/* harmony export */ });
+function extractIdsFromUrl(url, partOfUrl) {
+    // Used to extract the 2 id's that are in the link, needed to update entity
+
+    // Define the regular expression pattern to match IDs
+    const pattern = new RegExp("/(\\d+)/" + partOfUrl + "/(\\d+)");
+
+    // Execute the regular expression on the URL
+    const match = url.match(pattern);
+
+    // If match is found, extract the IDs
+    if (match) {
+        const firstId = match[1];
+        const secondId = match[2];
+        return [firstId, secondId];
+    } else {
+        const pattern2 = new RegExp("/(\\d+)/" + partOfUrl + "/new");
+        const match2 = url.match(pattern2);
+        if (match2){
+            return match2[1]
+        }
+        // Return null or handle error
+    }
+}
+
+
 /***/ })
 
 /******/ 	});
@@ -83,15 +120,17 @@ var __webpack_exports__ = {};
   \*********************************************/
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _util_csrf_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../util/csrf.js */ "./src/main/js/util/csrf.js");
+/* harmony import */ var _utils_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../utils.js */ "./src/main/js/utils.js");
 
+ // Adjust the path as per your file structure
 
 const postButton = document.getElementById("postButton");
-const projectId = extractIdsFromUrl(window.location.href.substring(window.location.href), "comment");
+const projectId = (0,_utils_js__WEBPACK_IMPORTED_MODULE_1__.extractIdsFromUrl)(window.location.href.substring(window.location.href), "comment");
 
 postButton.addEventListener("click", addNewComment);
 
 async function addNewComment() {
-    const text = document.getElementById("textInput").value;
+    const text = document.getElementById("commentInput").value;
     await fetch(`/api/comments`, {
         method: "POST", headers: {
             "Accept": "application/json", "Content-Type": "application/json", [_util_csrf_js__WEBPACK_IMPORTED_MODULE_0__.header]: _util_csrf_js__WEBPACK_IMPORTED_MODULE_0__.token
